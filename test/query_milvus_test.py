@@ -7,7 +7,7 @@ from sentence_transformers import SentenceTransformer
 load_dotenv()
 from pymilvus import connections, CollectionSchema, FieldSchema, DataType, Collection, utility
 from langchain_openai import ChatOpenAI
-from langchain_community.chat_models import ChatOllama
+
 import ollama
 import re
 
@@ -96,10 +96,6 @@ if __name__ == "__main__":
     collection_name = config.get("milvus").get("collection_name")
     collection = Collection(collection_name)
 
-    llm = ChatOllama(
-        model="deepseek7b:latest",  # 使用本地部署的 Llama2 模型
-        base_url="http://localhost:11434"  # Ollama 的本地服务地址
-    )
     # query_file(llm,json_file)
     query = "Part 4: [2.22, 1.26, 0.89, 1.74, 1.99, 2.53, 2.54, 1.41, 2.54, 2.22, 2.54, 3.31, 2.54, 4.44, 4.44, 3.31, 2.83, 5.84, 6.09, 6.0, 5.44, 4.47, 5.81, 5.7, 6.84, 7.66, 9.36, 5.84, 7.21, 3.48]"
 
@@ -111,5 +107,3 @@ if __name__ == "__main__":
     result=re.search(r"output:(\w+)", data)
 
     print(result.group(1))
-    #res = ollama.chat(model="deepseek7b:latest", stream=False, messages=[{"role": "user", "content": query}],options={"temperature": 0})
-    #print(res)

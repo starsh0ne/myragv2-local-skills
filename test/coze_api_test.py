@@ -25,7 +25,7 @@ def test_coze_api():
             {
                 "role": "user",
                 "content_type": "text",
-                "content": "2025年3月18号10点累成套在不在实验室"
+                "content": "2025/03/20/10:00 赵六在不在实验室"
             }
         ],
         "parameters": {
