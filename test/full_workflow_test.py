@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import logging
 from dotenv import load_dotenv
 
-from skills import dify_query, search_and_classify, reasoned_answer
+from engine import dify_query, search_and_classify, reasoned_answer
 
 load_dotenv()
 

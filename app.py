@@ -3,7 +3,7 @@ import logging
 from dotenv import load_dotenv
 from flask import Flask, request, jsonify, send_from_directory
 
-from skills import dify_query, search_and_classify, reasoned_answer
+from engine import dify_query, search_and_classify, reasoned_answer
 
 load_dotenv()
 
